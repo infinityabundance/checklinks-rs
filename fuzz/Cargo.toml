@@ -1,0 +1,21 @@
+[package]
+name = "checklinks-rs-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+[package.metadata]
+cargo-fuzz = true
+[workspace]
+[dependencies]
+libfuzzer-sys = "0.4"
+[dependencies.checklinks-rs]
+path = ".."
+features = ["fuzzing"]
+[[bin]]
+name = "check"
+path = "fuzz_targets/check.rs"
+test = false
+doc = false
+bench = false
+[profile.release]
+debug = 1

@@ -1,0 +1,33 @@
+[package]
+name = "checklinks-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Rust port of upstream checklinks.awk — the tzdb Zone/Link graph consistency checker"
+license = "Apache-2.0"
+repository = "https://github.com/infinityabundance/checklinks-rs"
+homepage = "https://github.com/infinityabundance/checklinks-rs"
+authors = ["infinityabundance"]
+keywords = ["tzdb", "timezone", "checklinks", "tzcode", "source-qa"]
+categories = ["command-line-utilities", "parser-implementations"]
+readme = "README.md"
+exclude = ["lab/", "reports/", "fuzz/", "tests/fixtures/oracle/", ".gitignore", "STATUS.md"]
+
+[[bin]]
+name = "checklinks-rs"
+path = "src/main.rs"
+
+[features]
+fuzzing = []
+
+# No runtime dependencies: checklinks.awk does no regex matching — only line-prefix
+# tests and field splitting. `#![forbid(unsafe_code)]`.
+
+[dev-dependencies]
+sha2 = "0.10"
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
